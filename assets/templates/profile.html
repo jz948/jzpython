@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}个人中心 - 资产管理系统{% endblock %}
+{% block crumb %}个人中心{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h2>个人中心</h2>
+  <p>当前登录账号信息</p>
+</div>
+<div class="panel form-panel">
+  <div class="profile-card">
+    <div class="profile-avatar">{{ profile_user.name|default:profile_user.username|slice:":1" }}</div>
+    <div class="profile-info">
+      <div class="profile-name">{{ profile_user.name|default:profile_user.username }}</div>
+      <div class="badge badge-blue">{{ profile_user.get_role_display }}</div>
+    </div>
+  </div>
+  <dl class="detail-list profile-list">
+    <dt>用户名</dt><dd>{{ profile_user.username }}</dd>
+    <dt>姓名</dt><dd>{{ profile_user.name|default:"—" }}</dd>
+    <dt>角色</dt><dd>{{ profile_user.get_role_display }}</dd>
+    <dt>手机</dt><dd>{{ profile_user.phone|default:"—" }}</dd>
+    <dt>邮箱</dt><dd>{{ profile_user.email|default:"—" }}</dd>
+  </dl>
+</div>
+{% endblock %}

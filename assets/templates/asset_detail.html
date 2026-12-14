@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}资产详情 - 资产管理系统{% endblock %}
+{% block crumb %}资产详情{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h2>资产详情</h2>
+  <p>Asset Detail</p>
+</div>
+
+<div class="detail-layout">
+  <div class="panel">
+    <div class="detail-info">
+      <div class="detail-name">{{ asset.name }}</div>
+      <div class="detail-code">{{ asset.code }}</div>
+      <dl class="detail-list">
+        <dt>资产编号</dt><dd>{{ asset.code }}</dd>
+        <dt>设备名称</dt><dd>{{ asset.name }}</dd>
+        <dt>资产分类</dt><dd>{{ asset.category|default:"—" }}</dd>
+        <dt>备注说明</dt><dd>{{ asset.remark|default:"—" }}</dd>
+      </dl>
+    </div>
+  </div>
+
+  {% if not request.user.is_admin %}
+  <div class="panel apply-panel">
+    <h3>申请领用</h3>
+    <p class="muted">提交后申请将直接上交至管理员的「资产领用」列表。</p>
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-row">
+        <label>{{ form.remark.label }}</label>
+        {{ form.remark }}
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">确认申请领用</button>
+    </form>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

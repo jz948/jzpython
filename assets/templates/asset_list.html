@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}资产信息 - 资产管理系统{% endblock %}
+{% block crumb %}资产信息{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h2>资产信息</h2>
+  <p>资产合计 {{ assets|length }} 项</p>
+</div>
+
+<div class="panel">
+  <div class="panel-head">
+    <form method="get" class="search-form">
+      <input type="text" name="key" value="{{ key }}" placeholder="搜索资产编号 / 名称 / 分类">
+      <button type="submit" class="btn btn-primary btn-sm">搜索</button>
+      {% if key %}<a href="{% url 'asset_list' %}" class="btn btn-ghost btn-sm">清除</a>{% endif %}
+    </form>
+    <div class="head-actions">
+      {% if request.user.is_admin %}
+      <a href="{% url 'asset_add' %}" class="btn btn-primary btn-sm">＋ 新建资产</a>
+      {% endif %}
+    </div>
+  </div>
+  <table class="table">
+    <thead><tr><th>资产编号</th><th>设备名称</th><th>资产分类</th><th>备注说明</th><th style="text-align:right">操作</th></tr></thead>
+    <tbody>
+      {% for a in assets %}
+      <tr>
+        <td><span class="code">{{ a.code }}</span></td>
+        <td><b>{{ a.name }}</b></td>
+        <td>{% if a.category %}<span class="badge badge-blue">{{ a.category }}</span>{% else %}—{% endif %}</td>
+        <td class="muted">{{ a.remark|default:"—" }}</td>
+        <td>
+          <div class="row-actions" style="justify-content:flex-end">
+            <a href="{% url 'asset_detail' a.pk %}" class="btn btn-ghost btn-xs">查看</a>
+            {% if request.user.is_admin %}
+            <a href="{% url 'asset_edit' a.pk %}" class="btn btn-ghost btn-xs">编辑</a>
+            <a href="{% url 'asset_delete' a.pk %}" class="btn btn-danger btn-xs">删除</a>
+            {% endif %}
+          </div>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5" class="empty">暂无资产数据</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

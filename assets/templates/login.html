@@ -1,0 +1,65 @@
+{% load static %}<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 - 资产管理系统</title>
+  <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+</head>
+<body class="login-body">
+  <div class="login-wrap">
+    <div class="login-card">
+      <!-- 左侧插画区 -->
+      <div class="login-left">
+        <div class="login-brand">
+          <span class="login-brand-mark">资</span>
+          <span>资产管理平台</span>
+        </div>
+        <div class="illus">
+          <div class="illus-grid"></div>
+          <div class="illus-card illus-card-a"><i></i><i></i><i></i></div>
+          <div class="illus-card illus-card-b">
+            <span class="bars"><b></b><b></b><b></b><b></b></span>
+          </div>
+          <div class="illus-core"></div>
+        </div>
+        <div class="login-left-title">让资产管理更简单</div>
+        <div class="login-left-sub">高效 · 安全 · 可视化</div>
+      </div>
+
+      <!-- 右侧表单区 -->
+      <div class="login-right">
+        <div class="login-eyebrow">User Login</div>
+        <h1 class="login-title">欢迎登录</h1>
+        <p class="login-desc">资产管理系统 · 后台管理平台</p>
+
+        {% if messages %}
+          {% for m in messages %}<div class="alert alert-error">{{ m }}</div>{% endfor %}
+        {% endif %}
+
+        <form method="post" class="login-form">
+          {% csrf_token %}
+          <label class="field">
+            <span class="field-ic">👤</span>
+            {{ form.username }}
+          </label>
+          <label class="field">
+            <span class="field-ic">🔒</span>
+            {{ form.password }}
+          </label>
+          <div class="role-row">
+            {{ form.role }}
+          </div>
+          <button type="submit" class="login-btn">登录</button>
+        </form>
+
+        <div class="login-demo">
+          演示账号：管理员 <b>abo / abo</b><br>
+          员工 <b>用户1 / 123456</b>
+        </div>
+        <div class="login-copy">Copyright © 2026 资产管理平台 · 毕业设计</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

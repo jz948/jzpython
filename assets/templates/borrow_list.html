@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}资产领用 - 资产管理系统{% endblock %}
+{% block crumb %}资产领用{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h2>资产领用记录</h2>
+  <p>共 {{ records|length }} 条申请</p>
+</div>
+<div class="panel">
+  <div class="panel-head">
+    <form method="get" class="search-form">
+      <input type="text" name="key" value="{{ key }}" placeholder="搜索设备 / 编号 / 申请人">
+      <button type="submit" class="btn btn-primary btn-sm">搜索</button>
+      {% if key %}<a href="{% url 'borrow_list' %}" class="btn btn-ghost btn-sm">清除</a>{% endif %}
+    </form>
+  </div>
+  <table class="table">
+    <thead><tr><th>设备名称</th><th>资产编号</th><th>申请人</th><th>数量</th><th>日期</th><th>状态</th><th style="text-align:right">操作</th></tr></thead>
+    <tbody>
+      {% for r in records %}
+      <tr>
+        <td><b>{{ r.name }}</b></td>
+        <td><span class="code">{{ r.code }}</span></td>
+        <td>{{ r.applicant_name|default:r.applicant.username }}</td>
+        <td>{{ r.quantity }}</td>
+        <td>{{ r.borrow_date }}</td>
+        <td>
+          {% if r.status == 'approved' %}<span class="badge badge-green">已通过</span>
+          {% else %}<span class="badge badge-orange">待审核</span>{% endif %}
+        </td>
+        <td style="text-align:right">
+          <a href="{% url 'borrow_delete' r.pk %}" class="btn btn-danger btn-xs">删除</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="7" class="empty">暂无领用记录</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% load static %}<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}资产管理系统{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+</head>
+<body>
+<div class="layout">
+  <!-- 侧边栏 -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">资</span>
+      <div>
+        <div class="brand-name">资产管理平台</div>
+        <div class="brand-sub">ASSET MANAGEMENT</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="{% url 'dashboard' %}" class="nav-item {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+        <span class="nav-ic">▦</span> 数据概览</a>
+      <a href="{% url 'asset_list' %}" class="nav-item {% if 'asset' in request.resolver_match.url_name %}active{% endif %}">
+        <span class="nav-ic">▤</span> 资产信息</a>
+      {% if request.user.is_admin %}
+      <a href="{% url 'borrow_list' %}" class="nav-item {% if 'borrow' in request.resolver_match.url_name %}active{% endif %}">
+        <span class="nav-ic">⇄</span> 资产领用</a>
+      {% endif %}
+      <a href="{% url 'profile' %}" class="nav-item {% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
+        <span class="nav-ic">◉</span> 个人中心</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="side-user">
+        <div class="avatar">{{ request.user.name|default:request.user.username|slice:":1" }}</div>
+        <div>
+          <div class="side-user-name">{{ request.user.name|default:request.user.username }}</div>
+          <div class="side-user-role">{{ request.user.get_role_display }}</div>
+        </div>
+      </div>
+      <a href="{% url 'logout' %}" class="logout-btn">退出登录</a>
+    </div>
+  </aside>
+
+  <!-- 主区域 -->
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb">首页 / {% block crumb %}数据概览{% endblock %}</div>
+      <div class="topbar-right">
+        <span class="tag">{{ request.user.get_role_display }}</span>
+        <span class="hello">欢迎您，{{ request.user.name|default:request.user.username }}</span>
+      </div>
+    </header>
+
+    <main class="content">
+      {% if messages %}
+        {% for m in messages %}
+          <div class="alert {% if m.tags %}alert-{{ m.tags }}{% endif %}">{{ m }}</div>
+        {% endfor %}
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+</body>
+</html>
